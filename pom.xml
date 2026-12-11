@@ -17,13 +17,11 @@
   </properties>
 
   <dependencies>
-    <!-- Weka (J48): Maven lo descarga y lo mete en WEB-INF/lib -->
     <dependency>
       <groupId>nz.ac.waikato.cms.weka</groupId>
       <artifactId>weka-stable</artifactId>
       <version>3.8.6</version>
     </dependency>
-    <!-- Driver JDBC de SQL Server (Somee) -->
     <dependency>
       <groupId>com.microsoft.sqlserver</groupId>
       <artifactId>mssql-jdbc</artifactId>
@@ -32,13 +30,15 @@
   </dependencies>
 
   <build>
-    <!-- El WAR se llama ROOT para que la app abra en la raiz del sitio -->
     <finalName>ROOT</finalName>
     <plugins>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-war-plugin</artifactId>
         <version>3.4.0</version>
+        <configuration>
+          <failOnMissingWebXml>false</failOnMissingWebXml>
+        </configuration>
       </plugin>
     </plugins>
   </build>
