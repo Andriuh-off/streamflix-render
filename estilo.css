@@ -1,0 +1,12 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap');
+body{font-family:Barlow,Arial,sans-serif;margin:0;padding:24px 4vw;background:#171326;color:#f3effa}
+h1,h2,h3{font-family:'Barlow Condensed',Arial,sans-serif}h1{font-size:2.4rem;margin:0}
+a{color:#ffbe3d}header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}
+.card img,.sinimg{width:100%;aspect-ratio:2/3;object-fit:cover;background:#2b2442;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.card p{margin:6px 0}.card small{color:#b8afcf}
+button,input{font:inherit;padding:8px 14px;border-radius:6px;border:1px solid #5a4f7d;background:#241e3a;color:inherit}
+button{cursor:pointer}button.principal,button.activo{background:#ffbe3d;border-color:#ffbe3d;color:#171326;font-weight:600}
+.acceso{max-width:340px;margin:10vh auto;display:grid;gap:12px}.error{color:#ff8f8f}
+table{border-collapse:collapse;display:block;overflow-x:auto}th,td{border-bottom:1px solid #433a62;padding:8px 10px;text-align:left}
+pre{background:#241e3a;padding:12px;overflow-x:auto}
