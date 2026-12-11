@@ -1,3 +1,0 @@
-<%
-    response.sendRedirect("peliculas.jsp");
-%>
