@@ -4,14 +4,17 @@
 <%
 	request.setCharacterEncoding("UTF-8");
 	String error = null;
+	boolean registro = "registro".equals(request.getParameter("modo"));
 	if ("POST".equals(request.getMethod())) {
 		String u = request.getParameter("usuario"), p = request.getParameter("clave");
 		u = (u == null) ? "" : u.trim();
 		if (u.length() < 3 || u.length() > 50 || p == null || p.length() < 6) {
 			error = "El usuario necesita al menos 3 caracteres y la contraseña al menos 6.";
+		} else if (registro && !p.equals(request.getParameter("clave2"))) {
+			error = "Las contraseñas no coinciden.";
 		} else try (Connection cn = conectar()) {
 			prepararTablas(cn);
-			if ("registrar".equals(request.getParameter("accion"))) {
+			if (registro) {
 				byte[] sal = new byte[16];
 				new java.security.SecureRandom().nextBytes(sal);
 				try (PreparedStatement ps = cn.prepareStatement("INSERT INTO dbo.Cuentas (Usuario, Clave) SELECT ?, ? WHERE NOT EXISTS (SELECT 1 FROM dbo.Cuentas WHERE Usuario = ?)")) {
@@ -44,12 +47,18 @@
 <!DOCTYPE html>
 <html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>StreamFlix - Ingresar</title><link rel="stylesheet" href="estilo.css"></head>
 <body>
-<form class="acceso" method="post" action="login.jsp">
-	<h1>StreamFlix</h1>
+<form class="acceso" method="post" action="login.jsp<%= registro ? "?modo=registro" : "" %>">
+	<h1><%= registro ? "Crear cuenta" : "StreamFlix" %></h1>
 	<% if (error != null) { %><div class="error"><%=esc(error)%></div><% } %>
 	<input name="usuario" placeholder="Usuario" aria-label="Usuario" required>
 	<input name="clave" type="password" placeholder="Contraseña (mínimo 6)" aria-label="Contraseña" required>
-	<button class="principal" name="accion" value="entrar">Ingresar</button>
-	<button name="accion" value="registrar">Crear cuenta</button>
+	<% if (registro) { %>
+	<input name="clave2" type="password" placeholder="Repite la contraseña" aria-label="Repite la contraseña" required>
+	<button class="principal">Registrarme</button>
+	<a href="login.jsp">Ya tengo cuenta</a>
+	<% } else { %>
+	<button class="principal">Ingresar</button>
+	<a href="login.jsp?modo=registro">Crear cuenta</a>
+	<% } %>
 </form>
 </body></html>
